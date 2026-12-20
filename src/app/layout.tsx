@@ -1,6 +1,13 @@
 import type { Metadata } from "next";
 import { Fraunces, Work_Sans, Tiro_Bangla, Hind_Siliguri } from "next/font/google";
 import { Toaster } from "sonner";
+import { CartProvider } from "@/context/CartContext";
+import { ZariScrollThread } from "@/components/motion/MotionPrimitives";
+import { AnnouncementBar } from "@/components/parampara/AnnouncementBar";
+import { Header } from "@/components/parampara/Header";
+import { CartDrawer } from "@/components/parampara/CartDrawer";
+import { MobileBottomNav } from "@/components/parampara/MobileBottomNav";
+import { Footer } from "@/components/parampara/Footer";
 import "./globals.css";
 
 const fraunces = Fraunces({
@@ -39,8 +46,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${fraunces.variable} ${workSans.variable} ${tiroBangla.variable} ${hindSiliguri.variable} h-full antialiased`}
     >
       <body className="paper-weave min-h-full flex flex-col font-sans bg-background text-foreground">
-        {children}
-        <Toaster position="bottom-right" richColors />
+        <CartProvider>
+          <ZariScrollThread />
+          <AnnouncementBar />
+          <Header />
+          <main className="flex-1">{children}</main>
+          <Footer />
+          <CartDrawer />
+          <MobileBottomNav />
+          <Toaster position="bottom-right" richColors />
+        </CartProvider>
       </body>
     </html>
   );

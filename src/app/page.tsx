@@ -1,19 +1,23 @@
+import { Hero } from "@/components/parampara/Hero";
+import { CategoryChips } from "@/components/parampara/CategoryChips";
+import { WeavesMarquee } from "@/components/parampara/WeavesMarquee";
+import { BandhanBenarasiSpotlight } from "@/components/parampara/BandhanBenarasiSpotlight";
+import { DepartmentalShowcase } from "@/components/parampara/DepartmentalShowcase";
+import { BestsellersSection } from "@/components/parampara/BestsellersSection";
+import { BelghoriaShowroom } from "@/components/parampara/BelghoriaShowroom";
+import { FestivalsStrip } from "@/components/parampara/FestivalsStrip";
+
 export default function Home() {
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center px-6 py-20 text-center">
-      <div className="saree-paar max-w-xl rounded-xl bg-card p-10 shadow-sm">
-        <p className="font-bangla text-sm font-semibold tracking-wide text-primary">
-          সাজ ও সজ্জার ঐতিহ্যে গড়া • ৩০ বছরের বিশ্বাস
-        </p>
-        <h1 className="font-display mt-3 text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
-          Parampara <span className="font-bangla-serif text-primary">পরম্পরা</span>
-        </h1>
-        <p className="mt-4 text-sm text-muted-foreground">
-          Foundation ready for Vercel v0 design steps. See{" "}
-          <code className="rounded bg-secondary px-1.5 py-0.5 text-foreground">DESIGN.md</code> and{" "}
-          <code className="rounded bg-secondary px-1.5 py-0.5 text-foreground">V0_PROMPTS.md</code>.
-        </p>
-      </div>
-    </main>
+    <>
+      <Hero />
+      <CategoryChips />
+      <WeavesMarquee />
+      <BandhanBenarasiSpotlight />
+      <DepartmentalShowcase />
+      <BestsellersSection />
+      <BelghoriaShowroom />
+      <FestivalsStrip />
+    </>
   );
 }
