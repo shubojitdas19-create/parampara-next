@@ -35,6 +35,45 @@ const MILESTONES = [
   },
 ];
 
+const ARCHIVES = [
+  {
+    src: "/images/campaign-puja-sera-bangali.jpg",
+    title: "Sharadiya — Sera Bangali",
+    bn: "বাঙালির সেরা উৎসব, উৎসবের সেরা বাঙালি আপনিও",
+    bg: "bg-[#B8141A]",
+  },
+  {
+    src: "/images/campaign-chaitra-kiosk.jpg",
+    title: "Chaitra Sale Tradition",
+    bn: "সুতির শাড়ির দাম কমে গেল — ৫% থেকে ৫০% ছাড়",
+    bg: "bg-[#F5E9CC]",
+  },
+  {
+    src: "/images/heritage-card-outside.jpg",
+    title: "Departmental Store Showcase",
+    bn: "শাড়ি, রেডিমেড, বেডিং ও ফার্নিশিং",
+    bg: "bg-[#F0E6D2]",
+  },
+  {
+    src: "/images/heritage-card-inside.jpg",
+    title: "Anniversary Saree Catalogue",
+    bn: "গ্রাহকরাই আমাদের মূল কারিগর",
+    bg: "bg-[#F0E6D2]",
+  },
+  {
+    src: "/images/saree-bridal-jamdani-duo.jpg",
+    title: "Signature Studio Shoot",
+    bn: "বৈচিত্র্যময় সিল্ক ও জামদানি সম্ভার",
+    bg: "bg-[#FDFBF7]",
+  },
+  {
+    src: "/images/hero-heritage-crest.jpg",
+    title: "Original Belghoria Crest",
+    bn: "সাজ ও সজ্জার ঐতিহ্যে গড়া পরম্পরা",
+    bg: "bg-[#560D14]",
+  },
+];
+
 export default function AboutPage() {
   return (
     <div className="mx-auto max-w-[1440px] px-4 py-7 sm:px-6 sm:py-10 lg:px-8">
@@ -100,6 +139,44 @@ export default function AboutPage() {
               <p className="mt-1.5 text-xs leading-relaxed text-[#5C5346]">
                 {m.desc}
               </p>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+
+      {/* Archives & Real Campaign Gallery */}
+      <div className="mt-9">
+        <Reveal>
+          <SectionHeading
+            eyebrowBn="স্মৃতি ও প্রদর্শনী"
+            eyebrow="From Our Archives"
+            title="30 Years of Campaigns & Studio Shoots"
+          />
+        </Reveal>
+        <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {ARCHIVES.map((item, idx) => (
+            <Reveal
+              key={item.title}
+              delay={idx * 0.06}
+              className="overflow-hidden rounded-xl border border-[#DFD3BE] bg-[#FDFBF7]"
+            >
+              <div className={`relative aspect-[4/3] overflow-hidden ${item.bg}`}>
+                <Image
+                  src={item.src}
+                  alt={item.title}
+                  fill
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  className="object-contain"
+                />
+              </div>
+              <div className="p-4 text-center">
+                <p className="font-bangla text-xs font-semibold text-[#8E1B24]">
+                  {item.bn}
+                </p>
+                <p className="font-display mt-0.5 text-sm font-semibold text-[#1C1A17]">
+                  {item.title}
+                </p>
+              </div>
             </Reveal>
           ))}
         </div>

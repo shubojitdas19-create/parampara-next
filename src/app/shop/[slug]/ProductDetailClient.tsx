@@ -281,8 +281,20 @@ export function ProductDetailClient({ product }: { product: Product }) {
             })}
           </div>
 
-          <div className="mt-5 flex items-center gap-2 text-xs text-[#5C5346]">
-            <ShieldCheck className="h-4 w-4 text-[#8E1B24]" />
+          <div className="mt-5 flex items-center gap-2.5 text-xs text-[#5C5346]">
+            {product.badge === "Silk Mark" ? (
+              <span className="relative h-7 w-7 shrink-0 overflow-hidden rounded border border-[#DFD3BE] bg-white">
+                <Image
+                  src="/images/silk-mark-badge.jpg"
+                  alt="Silk Mark 100% Pure"
+                  fill
+                  sizes="28px"
+                  className="object-contain p-0.5"
+                />
+              </span>
+            ) : (
+              <ShieldCheck className="h-4 w-4 text-[#8E1B24]" />
+            )}
             <span>30 Years of Variety Textile Agency Authenticity</span>
           </div>
         </div>

@@ -1,4 +1,5 @@
 import React from "react";
+import Image from "next/image";
 import { Award, Handshake, ShieldCheck, Snowflake } from "lucide-react";
 import { Reveal } from "@/components/motion/MotionPrimitives";
 import { SectionHeading } from "@/components/parampara/SectionHeading";
@@ -50,9 +51,21 @@ export function WhyParampara() {
           {PILLARS.map((p, i) => (
             <li key={p.title} className="bg-[#FDFBF7]">
               <Reveal delay={i * 0.08} className="group flex h-full flex-col p-7 sm:p-8">
-                <span className="flex h-12 w-12 items-center justify-center rounded-full border border-[#D49B35]/60 bg-[#F5E9CC] text-[#8E1B24] transition-transform duration-500 group-hover:scale-110">
-                  <p.icon className="h-5 w-5" aria-hidden="true" />
-                </span>
+                {p.title === "Silk Mark certified" ? (
+                  <span className="relative flex h-12 w-12 items-center justify-center overflow-hidden rounded-full border border-[#D49B35]/60 bg-white p-1 transition-transform duration-500 group-hover:scale-110">
+                    <Image
+                      src="/images/silk-mark-badge.jpg"
+                      alt="Silk Mark 100% Pure"
+                      fill
+                      sizes="48px"
+                      className="object-contain p-1"
+                    />
+                  </span>
+                ) : (
+                  <span className="flex h-12 w-12 items-center justify-center rounded-full border border-[#D49B35]/60 bg-[#F5E9CC] text-[#8E1B24] transition-transform duration-500 group-hover:scale-110">
+                    <p.icon className="h-5 w-5" aria-hidden="true" />
+                  </span>
+                )}
                 <p className="font-bangla mt-6 text-lg font-bold text-[#8E1B24]">{p.bn}</p>
                 <h3 className="font-display mt-1 text-xl font-semibold text-[#1C1A17]">
                   {p.title}
