@@ -15,10 +15,12 @@ const STATS = [
 
 export function BrandStory() {
   return (
-    <section className="bg-[#FDFBF7] py-16 sm:py-24">
-      <div className="mx-auto grid max-w-[1440px] items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-16 lg:px-8">
-        <Reveal className="lg:col-span-6">
+    <section className="bg-[#FDFBF7] py-9 sm:py-12">
+      <div className="mx-auto grid max-w-[1440px] items-center gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8">
+        <Reveal className="text-center lg:col-span-6 lg:text-left">
           <SectionHeading
+            align="center"
+            className="lg:mx-0 lg:text-left"
             eyebrowBn="আমাদের গল্প"
             eyebrow="Since 1995"
             title={
@@ -37,7 +39,7 @@ export function BrandStory() {
             celebrations, one family at a time.
           </p>
 
-          <dl className="mt-9 grid grid-cols-3 gap-4 border-t border-[#DFD3BE] pt-8">
+          <dl className="mt-6 grid grid-cols-3 gap-4 border-t border-[#DFD3BE] pt-6">
             {STATS.map((s) => (
               <div key={s.label}>
                 <dt className="sr-only">{s.label}</dt>
@@ -56,7 +58,7 @@ export function BrandStory() {
 
           <Link
             href="/about"
-            className="link-underline mt-9 inline-flex items-center gap-2 text-sm font-semibold text-[#8E1B24]"
+            className="link-underline mt-6 inline-flex items-center gap-2 text-sm font-semibold text-[#8E1B24]"
           >
             Read our story
             <ArrowRight className="h-4 w-4" />

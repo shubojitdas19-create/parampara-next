@@ -48,7 +48,7 @@ export function Testimonials() {
   const t = TESTIMONIALS[index];
 
   return (
-    <section className="bg-[#F5E9CC]/60 py-16 sm:py-24">
+    <section className="bg-[#F5E9CC]/60 py-9 sm:py-12">
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
         <Reveal className="flex flex-col items-center text-center">
           <SectionHeading
@@ -60,7 +60,7 @@ export function Testimonials() {
         </Reveal>
 
         <div
-          className="relative mx-auto mt-12 max-w-3xl"
+          className="relative mx-auto mt-8 max-w-3xl"
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
           onFocus={() => setPaused(true)}

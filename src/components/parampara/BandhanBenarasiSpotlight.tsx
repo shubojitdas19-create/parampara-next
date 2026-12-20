@@ -12,7 +12,7 @@ export function BandhanBenarasiSpotlight() {
   const bandhanItems = PRODUCTS.filter((p) => p.category === "Bandhan Benarasi");
 
   return (
-    <section className="bg-[#F5E9CC]/60 py-16 sm:py-24">
+    <section className="bg-[#F5E9CC]/60 py-9 sm:py-12">
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
         <div className="grid items-stretch gap-6 lg:grid-cols-12 lg:gap-8">
           {/* Editorial panel */}

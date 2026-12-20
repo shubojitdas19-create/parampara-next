@@ -15,14 +15,14 @@ const CATEGORY_IMAGES: Record<string, string> = {
   "Tussar & Matka": "/images/stitch/bestseller-tussar-kantha.png",
   "Cotton & Tant": "/images/stitch/bestseller-tant-cotton.png",
   "Kurtis & Lehenga": "/images/stitch/dept-winter-shawl.png",
-  Menswear: "/images/stitch/category-menswear.png",
+  Menswear: "/images/stitch/dept-mens-shirt.png",
   "Winter Wear": "/images/stitch/dept-mens-denim.png",
   "Home & Bedding": "/images/stitch/dept-kurti-festive.png",
 };
 
 export function CategoryChips() {
   return (
-    <section className="bg-[#FAF5EC] py-16 sm:py-24">
+    <section className="bg-[#FAF5EC] py-9 sm:py-12">
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
         <Reveal>
           <SectionHeading
@@ -32,7 +32,7 @@ export function CategoryChips() {
           />
         </Reveal>
 
-        <div className="-mx-4 mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 scrollbar-none sm:-mx-6 sm:px-6 lg:mx-0 lg:grid lg:grid-cols-5 lg:gap-5 lg:overflow-visible lg:px-0 lg:pb-0 xl:grid-cols-9">
+        <div className="-mx-4 mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-3 scrollbar-none sm:-mx-6 sm:mt-8 sm:px-6 lg:mx-0 lg:grid lg:grid-cols-5 lg:gap-4 lg:overflow-visible lg:px-0 lg:pb-0 xl:grid-cols-9">
           {QUICK_CATEGORIES.map((cat, i) => (
             <Reveal
               key={cat.label}

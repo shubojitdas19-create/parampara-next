@@ -42,16 +42,16 @@ export function DepartmentalShowcase() {
   const items = PRODUCTS.filter((p) => p.department === activeTab);
 
   return (
-    <section className="bg-[#FAF5EC] py-16 sm:py-24">
+    <section className="bg-[#FAF5EC] py-9 sm:py-12">
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
-        <Reveal className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
+        <Reveal className="flex flex-col items-center gap-5 text-center">
           <SectionHeading
             eyebrowBn="সাজ ও সজ্জার সম্পূর্ণ ভুবন"
             eyebrow="Beyond Sarees"
             title="For the whole family, and the home."
           />
 
-          <div role="tablist" aria-label="Departments" className="flex gap-7 border-b border-[#DFD3BE]">
+          <div role="tablist" aria-label="Departments" className="flex gap-6 border-b border-[#DFD3BE] sm:gap-8">
             {TABS.map((tab) => {
               const active = tab.id === activeTab;
               return (
@@ -83,7 +83,7 @@ export function DepartmentalShowcase() {
           </div>
         </Reveal>
 
-        <div className="mt-8 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+        <div className="mt-5 flex flex-col items-center justify-between gap-2 text-center sm:flex-row sm:text-left">
           <p className="max-w-xl text-sm leading-relaxed text-[#5C5346] sm:text-base">
             {currentTab.subtitle}
           </p>

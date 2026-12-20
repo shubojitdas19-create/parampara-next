@@ -200,38 +200,40 @@ export function ShopClient() {
   );
 
   return (
-    <div className="mx-auto max-w-[1440px] px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
-      {/* Page Banner */}
-      <div className="mb-8 border-b border-[#DFD3BE] pb-6">
-        <p className="font-bangla text-sm font-semibold text-[#8E1B24]">
-          পরম্পরার সম্ভার • Belghoria Departmental Store
-        </p>
-        <div className="mt-1 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-          <h1 className="font-display text-3xl font-semibold text-[#1C1A17] sm:text-4xl">
-            {DEPARTMENTS.find((d) => d.id === department)?.label ?? "All Collections"}
-          </h1>
+    <div className="mx-auto max-w-[1440px] px-4 py-6 sm:px-6 sm:py-9 lg:px-8">
+      {/* Centered Editorial Page Banner */}
+      <div className="mb-6 border-b border-[#DFD3BE] pb-5 text-center">
+        <div className="flex items-center justify-center gap-3">
+          <span aria-hidden="true" className="h-px w-7 bg-[#D49B35] sm:w-10" />
+          <p className="font-bangla text-sm font-bold text-[#8E1B24] sm:text-base">
+            পরম্পরার সম্ভার • Belghoria Departmental Store
+          </p>
+          <span aria-hidden="true" className="h-px w-7 bg-[#D49B35] sm:w-10" />
+        </div>
+        <h1 className="font-display mt-2 text-3xl font-semibold text-[#1C1A17] sm:text-4xl">
+          {DEPARTMENTS.find((d) => d.id === department)?.label ?? "All Collections"}
+        </h1>
 
-          <div className="flex items-center gap-3">
-            <button
-              type="button"
-              onClick={() => setMobileFilterOpen(true)}
-              className="inline-flex items-center gap-2 rounded-lg border border-[#DFD3BE] bg-[#FDFBF7] px-3.5 py-2 text-xs font-semibold text-[#1C1A17] lg:hidden"
-            >
-              <SlidersHorizontal className="h-4 w-4 text-[#8E1B24]" />
-              Filters
-            </button>
+        <div className="mt-4 flex items-center justify-center gap-3">
+          <button
+            type="button"
+            onClick={() => setMobileFilterOpen(true)}
+            className="inline-flex items-center gap-2 rounded-full border border-[#DFD3BE] bg-[#FDFBF7] px-4 py-2 text-xs font-semibold text-[#1C1A17] lg:hidden"
+          >
+            <SlidersHorizontal className="h-4 w-4 text-[#8E1B24]" />
+            Filters
+          </button>
 
-            <select
-              value={sortBy}
-              onChange={(e) => setSortBy(e.target.value as typeof sortBy)}
-              aria-label="Sort products"
-              className="rounded-lg border border-[#DFD3BE] bg-[#FDFBF7] px-3 py-2 text-xs font-semibold text-[#1C1A17] focus:border-[#8E1B24] focus:outline-none"
-            >
-              <option value="featured">Sort: Featured</option>
-              <option value="price-asc">Price: Low to High</option>
-              <option value="price-desc">Price: High to Low</option>
-            </select>
-          </div>
+          <select
+            value={sortBy}
+            onChange={(e) => setSortBy(e.target.value as typeof sortBy)}
+            aria-label="Sort products"
+            className="rounded-full border border-[#DFD3BE] bg-[#FDFBF7] px-4 py-2 text-xs font-semibold text-[#1C1A17] focus:border-[#8E1B24] focus:outline-none"
+          >
+            <option value="featured">Sort: Featured</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+          </select>
         </div>
       </div>
 

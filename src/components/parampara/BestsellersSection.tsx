@@ -32,9 +32,9 @@ export function BestsellersSection() {
   }, [filter]);
 
   return (
-    <section className="bg-[#FDFBF7] py-16 sm:py-24">
+    <section className="bg-[#FDFBF7] py-9 sm:py-12">
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
-        <Reveal className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
+        <Reveal className="flex flex-col items-center gap-5 text-center">
           <SectionHeading
             eyebrowBn="ক্রেতাদের সেরা পছন্দ"
             eyebrow="Beloved Across Kolkata"
@@ -43,7 +43,7 @@ export function BestsellersSection() {
           <div
             role="tablist"
             aria-label="Bestseller filters"
-            className="-mx-4 flex gap-6 overflow-x-auto border-b border-[#DFD3BE] px-4 scrollbar-none sm:mx-0 sm:px-0"
+            className="flex max-w-full gap-5 overflow-x-auto border-b border-[#DFD3BE] px-2 scrollbar-none sm:gap-7"
           >
             {FILTERS.map((f) => (
               <button
@@ -90,7 +90,7 @@ export function BestsellersSection() {
           </motion.div>
         </AnimatePresence>
 
-        <div className="mt-12 text-center">
+        <div className="mt-8 text-center">
           <Link
             href="/shop"
             className="inline-flex items-center gap-2 rounded-full bg-[#8E1B24] px-8 py-3.5 text-sm font-semibold text-[#FAF5EC] transition-all hover:bg-[#A9202B] hover:shadow-soft"

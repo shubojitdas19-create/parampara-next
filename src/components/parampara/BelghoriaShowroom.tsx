@@ -10,7 +10,7 @@ import { STORE_INFO } from "@/lib/data";
 
 export function BelghoriaShowroom() {
   return (
-    <section className="bg-[#FAF5EC] py-16 sm:py-24">
+    <section className="bg-[#FAF5EC] py-9 sm:py-12">
       <div className="mx-auto grid max-w-[1440px] items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-16 lg:px-8">
         <Reveal className="lg:col-span-7">
           <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] shadow-soft">

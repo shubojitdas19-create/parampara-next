@@ -32,7 +32,7 @@ const PILLARS = [
 
 export function WhyParampara() {
   return (
-    <section className="bg-[#FAF5EC] py-16 sm:py-24">
+    <section className="bg-[#FAF5EC] py-9 sm:py-12">
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
         <Reveal>
           <SectionHeading
@@ -46,7 +46,7 @@ export function WhyParampara() {
           />
         </Reveal>
 
-        <ul className="mt-12 grid grid-cols-1 gap-px overflow-hidden rounded-3xl border border-[#DFD3BE] bg-[#DFD3BE] sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-8 grid grid-cols-1 gap-px overflow-hidden rounded-3xl border border-[#DFD3BE] bg-[#DFD3BE] sm:grid-cols-2 lg:grid-cols-4">
           {PILLARS.map((p, i) => (
             <li key={p.title} className="bg-[#FDFBF7]">
               <Reveal delay={i * 0.08} className="group flex h-full flex-col p-7 sm:p-8">

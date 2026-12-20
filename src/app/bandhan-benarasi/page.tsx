@@ -28,7 +28,7 @@ export default function BandhanBenarasiPage() {
   return (
     <div>
       {/* Hero Banner */}
-      <section className="relative overflow-hidden border-b border-[#D49B35]/30 bg-gradient-to-br from-[#560D14] via-[#8E1B24] to-[#6B1018] py-14 text-[#FAF5EC] sm:py-20">
+      <section className="relative overflow-hidden border-b border-[#D49B35]/30 bg-gradient-to-br from-[#560D14] via-[#8E1B24] to-[#6B1018] py-9 text-[#FAF5EC] sm:py-12">
         <div className="mx-auto grid max-w-[1440px] grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
           <Reveal className="lg:col-span-6">
             <div className="inline-flex items-center gap-2 rounded-full border border-[#E2A83A]/50 bg-[#FAF5EC]/10 px-3.5 py-1.5 text-xs font-semibold text-[#E2A83A]">
@@ -78,24 +78,30 @@ export default function BandhanBenarasiPage() {
       </section>
 
       {/* Curated Collection */}
-      <section className="mx-auto max-w-[1440px] px-4 py-14 sm:px-6 lg:px-8">
-        <div className="mb-8">
-          <p className="font-bangla text-sm font-semibold text-[#8E1B24]">
-            নিজস্ব ডিজাইনে তৈরী হাতে বোনা ডিজাইনার বেনারসি
-          </p>
-          <h2 className="font-display mt-1 text-3xl font-semibold text-[#1C1A17]">
+      <section className="mx-auto max-w-[1440px] px-4 py-9 sm:px-6 sm:py-12 lg:px-8">
+        <Reveal className="mb-7 text-center">
+          <div className="flex items-center justify-center gap-3">
+            <span aria-hidden="true" className="h-px w-8 bg-[#D49B35]" />
+            <p className="font-bangla text-sm font-bold text-[#8E1B24]">
+              নিজস্ব ডিজাইনে তৈরী হাতে বোনা ডিজাইনার বেনারসি
+            </p>
+            <span aria-hidden="true" className="h-px w-8 bg-[#D49B35]" />
+          </div>
+          <h2 className="font-display mt-2 text-3xl font-semibold text-[#1C1A17] sm:text-4xl">
             Signature Bridal &amp; Boubhat Edit
           </h2>
-        </div>
+        </Reveal>
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
-          {benarasis.map((item) => (
-            <ProductCard key={item.id} product={item} />
+          {benarasis.map((item, idx) => (
+            <Reveal key={item.id} delay={idx * 0.08}>
+              <ProductCard product={item} />
+            </Reveal>
           ))}
         </div>
       </section>
 
       {/* Consultation Form */}
-      <section id="consultation" className="border-t border-[#DFD3BE] bg-[#F0E6D2]/60 py-14 sm:py-20">
+      <section id="consultation" className="border-t border-[#DFD3BE] bg-[#F0E6D2]/60 py-9 sm:py-12">
         <div className="mx-auto max-w-2xl px-4 sm:px-6">
           <div className="saree-paar rounded-2xl bg-[#FDFBF7] p-6 sm:p-10">
             <div className="text-center">

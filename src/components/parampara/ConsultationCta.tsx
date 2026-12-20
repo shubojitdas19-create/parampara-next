@@ -6,7 +6,7 @@ import { STORE_INFO } from "@/lib/data";
 
 export function ConsultationCta() {
   return (
-    <section className="bg-[#FAF5EC] pb-16 sm:pb-24">
+    <section className="bg-[#FAF5EC] py-6 pb-10 sm:py-8 sm:pb-12">
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
         <Reveal>
           <div className="relative overflow-hidden rounded-[2rem] bg-[#8E1B24] text-[#FAF5EC] shadow-soft">

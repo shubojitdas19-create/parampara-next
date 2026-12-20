@@ -54,12 +54,16 @@ export default function CheckoutPage() {
   }
 
   return (
-    <div className="mx-auto max-w-[1440px] px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
-      <div className="border-b border-[#DFD3BE] pb-6">
-        <p className="font-bangla text-sm font-semibold text-[#8E1B24]">
-          সহজ চেকআউট • Belghoria Pickup or Home Delivery
-        </p>
-        <h1 className="font-display mt-1.5 text-3xl font-semibold text-[#1C1A17] sm:text-4xl">
+    <div className="mx-auto max-w-[1440px] px-4 py-7 sm:px-6 sm:py-10 lg:px-8">
+      <div className="border-b border-[#DFD3BE] pb-5 text-center">
+        <div className="flex items-center justify-center gap-3">
+          <span aria-hidden="true" className="h-px w-7 bg-[#D49B35] sm:w-10" />
+          <p className="font-bangla text-sm font-bold text-[#8E1B24] sm:text-base">
+            সহজ চেকআউট • Belghoria Pickup or Home Delivery
+          </p>
+          <span aria-hidden="true" className="h-px w-7 bg-[#D49B35] sm:w-10" />
+        </div>
+        <h1 className="font-display mt-2 text-3xl font-semibold text-[#1C1A17] sm:text-4xl">
           Checkout
         </h1>
       </div>

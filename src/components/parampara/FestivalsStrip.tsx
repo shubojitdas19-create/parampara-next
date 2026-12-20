@@ -34,9 +34,9 @@ const CULTURAL_MOMENTS = [
 
 export function FestivalsStrip() {
   return (
-    <section className="bg-[#FDFBF7] py-16 sm:py-24">
+    <section className="bg-[#FDFBF7] py-9 sm:py-12">
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
-        <Reveal className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
+        <Reveal className="flex flex-col items-center gap-3 text-center">
           <SectionHeading
             eyebrowBn="উৎসব ও সংস্কৃতি"
             eyebrow="Living Bengali Culture"
@@ -44,14 +44,14 @@ export function FestivalsStrip() {
           />
           <Link
             href="/collections"
-            className="link-underline inline-flex items-center gap-1.5 self-start text-sm font-semibold text-[#8E1B24] sm:self-auto"
+            className="link-underline inline-flex items-center gap-1.5 text-sm font-semibold text-[#8E1B24]"
           >
             Explore all lookbooks
             <ArrowRight className="h-4 w-4" />
           </Link>
         </Reveal>
 
-        <div className="mt-10 grid gap-5 md:grid-cols-2 md:grid-rows-2 lg:gap-6">
+        <div className="mt-7 grid gap-5 md:grid-cols-2 md:grid-rows-2 lg:gap-6">
           {CULTURAL_MOMENTS.map((item, i) => (
             <Reveal key={item.title} delay={i * 0.08} className={item.className}>
               <Link

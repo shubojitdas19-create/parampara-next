@@ -92,7 +92,7 @@ export function Header() {
           )}
         >
           {/* Left: Mobile Menu + Brand Logo */}
-          <div className="flex min-w-0 items-center gap-2 sm:gap-3">
+          <div className="flex shrink-0 items-center gap-2 sm:gap-3">
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
@@ -102,27 +102,27 @@ export function Header() {
               <Menu className="h-4 w-4 sm:h-5 sm:w-5" />
             </button>
 
-            <Link href="/" className="group flex min-w-0 items-center gap-2 sm:gap-3">
-              <div className="relative h-9 w-9 shrink-0 overflow-hidden rounded-lg border border-[#D49B35]/60 bg-white p-0.5 shadow-xs transition-transform duration-300 group-hover:scale-105 sm:h-12 sm:w-12">
+            <Link href="/" className="group flex shrink-0 items-center gap-2 sm:gap-2.5">
+              <div className="relative h-9 w-9 shrink-0 overflow-hidden rounded-lg border border-[#D49B35]/60 bg-white p-0.5 shadow-xs transition-transform duration-300 group-hover:scale-105 sm:h-11 sm:w-11">
                 <Image
                   src="/images/parampara-logo.jpg"
                   alt="Parampara (পরম্পরা) Logo"
                   fill
-                  sizes="48px"
+                  sizes="44px"
                   className="object-contain"
                   priority
                 />
               </div>
-              <div className="flex min-w-0 flex-col leading-none">
-                <div className="flex items-baseline gap-1 sm:gap-1.5">
-                  <span className="font-display truncate text-base font-semibold tracking-tight text-[#1C1A17] sm:text-xl">
+              <div className="flex flex-col leading-none">
+                <div className="flex items-baseline gap-1.5 whitespace-nowrap">
+                  <span className="font-display text-base font-semibold tracking-tight text-[#1C1A17] sm:text-lg xl:text-xl">
                     Parampara
                   </span>
-                  <span className="font-bangla-serif shrink-0 text-sm font-extrabold text-[#8E1B24] sm:text-lg">
+                  <span className="font-bangla-serif text-sm font-extrabold text-[#8E1B24] sm:text-base xl:text-lg">
                     পরম্পরা
                   </span>
                 </div>
-                <span className="font-bangla mt-0.5 hidden text-xs font-semibold text-[#5C5346] sm:block">
+                <span className="font-bangla mt-0.5 hidden whitespace-nowrap text-[11px] font-semibold text-[#5C5346] xl:block">
                   সাজ ও সজ্জার ঐতিহ্যে গড়া • Belghoria
                 </span>
               </div>
@@ -132,7 +132,7 @@ export function Header() {
           {/* Center: Desktop Bilingual Animated Navigation */}
           <nav
             aria-label="Primary Navigation"
-            className="hidden items-center gap-5 xl:gap-7 lg:flex"
+            className="hidden items-center gap-3.5 lg:flex xl:gap-5 2xl:gap-7"
           >
             {NAV_ITEMS.map((item) => {
               const isActive =
@@ -143,7 +143,7 @@ export function Header() {
                   key={item.en}
                   href={item.href}
                   className={cn(
-                    "text-sm font-medium tracking-tight text-[#1C1A17] transition-colors hover:text-[#8E1B24]",
+                    "whitespace-nowrap text-[13px] font-medium tracking-tight text-[#1C1A17] transition-colors hover:text-[#8E1B24] xl:text-sm",
                     isActive && "font-semibold text-[#8E1B24]"
                   )}
                 >
@@ -154,15 +154,16 @@ export function Header() {
           </nav>
 
           {/* Right: Search, Wishlist (sm+), Bag */}
-          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
-              className="inline-flex h-9 w-9 items-center justify-center gap-2 rounded-full border border-[#DFD3BE] bg-[#FDFBF7] text-xs font-medium text-[#5C5346] transition-all hover:border-[#8E1B24] hover:text-[#1C1A17] sm:h-10 sm:w-auto sm:px-3.5"
+              className="inline-flex h-9 w-9 items-center justify-center gap-2 rounded-full border border-[#DFD3BE] bg-[#FDFBF7] text-xs font-medium text-[#5C5346] transition-all hover:border-[#8E1B24] hover:text-[#1C1A17] sm:h-10 sm:w-auto sm:px-3"
               aria-label="Search store"
             >
               <Search className="h-4 w-4 text-[#8E1B24]" />
-              <span className="hidden sm:inline">Search weaves...</span>
+              <span className="hidden sm:inline 2xl:hidden">Search</span>
+              <span className="hidden 2xl:inline">Search weaves...</span>
               <kbd className="hidden rounded bg-[#F0E6D2] px-1.5 py-0.5 text-[10px] font-semibold text-[#5C5346] xl:inline">
                 ⌘K
               </kbd>
