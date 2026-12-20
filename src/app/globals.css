@@ -1,26 +1,160 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * পরম্পরা (Parampara) Design System — "Alta, Kora Silk & Antique Zari"
+ *
+ * Palette: warm kora-silk ivory (#FAF5EC), raw tussar parchment (#F0E6D2),
+ * deep alta maroon (#8E1B24), antique zari gold (#D49B35), kajal ink (#1C1A17).
+ */
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --radius: 0.625rem;
+  --zari: #d49b35;
+  --zari-soft: #f5e9cc;
+
+  --background: #faf5ec;
+  --foreground: #1c1a17;
+  --card: #fdfbf7;
+  --card-foreground: #1c1a17;
+  --popover: #fdfbf7;
+  --popover-foreground: #1c1a17;
+
+  --primary: #8e1b24;
+  --primary-foreground: #faf5ec;
+  --secondary: #f0e6d2;
+  --secondary-foreground: #1c1a17;
+
+  --muted: #f3ecde;
+  --muted-foreground: #5c5346;
+  --accent: #f5e9cc;
+  --accent-foreground: #1c1a17;
+
+  --destructive: #b8202e;
+  --destructive-foreground: #faf5ec;
+
+  --border: #dfd3be;
+  --input: #dfd3be;
+  --ring: #8e1b24;
 }
 
 @theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-zari: var(--zari);
+  --color-zari-soft: var(--zari-soft);
+
+  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+  --font-sans: var(--font-work), ui-sans-serif, system-ui, sans-serif;
+  --font-bangla: var(--font-hind), var(--font-tiro), sans-serif;
+  --font-bangla-serif: var(--font-tiro), var(--font-hind), serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ---------- Handcrafted Bangaliana Utilities ---------- */
+@utility paper-weave {
+  background-color: var(--color-background);
+  background-image: radial-gradient(
+    rgba(28, 26, 23, 0.04) 0.65px,
+    transparent 0.65px
+  );
+  background-size: 22px 22px;
+}
+
+@utility kantha-stitch {
+  height: 2px;
+  background-image: linear-gradient(90deg, currentColor 0 6px, transparent 6px);
+  background-size: 12px 2px;
+  background-repeat: repeat-x;
+}
+
+@utility saree-paar {
+  border: 1.5px solid var(--color-primary);
+  box-shadow:
+    inset 0 0 0 3px var(--color-background),
+    inset 0 0 0 4.5px var(--color-primary);
+}
+
+@utility zari-shimmer {
+  background: linear-gradient(
+    110deg,
+    transparent 25%,
+    rgba(212, 155, 53, 0.16) 50%,
+    transparent 75%
+  );
+  background-size: 200% 100%;
+}
+
+/* ---------- Motion ---------- */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 32s linear infinite;
+}
+
+.animate-fade-up {
+  animation: fade-up 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-fade-up {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
 }
