@@ -13,6 +13,7 @@ import { AnnouncementBar } from "@/components/parampara/AnnouncementBar";
 import { Header } from "@/components/parampara/Header";
 import { CartDrawer } from "@/components/parampara/CartDrawer";
 import { MobileBottomNav } from "@/components/parampara/MobileBottomNav";
+import { WhatsAppChatbot } from "@/components/parampara/WhatsAppChatbot";
 import { Footer } from "@/components/parampara/Footer";
 import "./globals.css";
 
@@ -110,6 +111,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <main className="flex-1">{children}</main>
             <Footer />
             <CartDrawer />
+            <WhatsAppChatbot />
             <MobileBottomNav />
             <Toaster position="bottom-right" richColors />
           </CartProvider>
