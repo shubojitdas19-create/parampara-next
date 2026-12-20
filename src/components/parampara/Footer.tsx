@@ -73,9 +73,27 @@ export function Footer() {
             <p className="mt-1.5 max-w-sm text-xs leading-relaxed text-[#4A4136] sm:text-sm">
               A 30-year Belghoria family store ({STORE_INFO.parentEntity}) for authentic weaves, Bandhan Benarasi bridal heirlooms, readymade fashion, and home furnishings.
             </p>
-            <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-[#8E1B24]/30 bg-[#FDFBF7] px-3.5 py-1.5 text-xs font-semibold text-[#8E1B24]">
-              <ShieldCheck className="h-4 w-4" aria-hidden="true" />
-              Silk Mark &amp; Woolmark certified
+            <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5 lg:justify-start">
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#8E1B24]/30 bg-[#FDFBF7] px-3.5 py-1.5 text-xs font-semibold text-[#8E1B24]">
+                <ShieldCheck className="h-4 w-4" aria-hidden="true" />
+                Silk Mark &amp; Woolmark certified
+              </div>
+              <a
+                href={STORE_INFO.facebookUrl}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Follow Parampara on Facebook"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#1877F2]/30 bg-[#FDFBF7] px-3.5 py-1.5 text-xs font-semibold text-[#1877F2] transition-colors hover:bg-[#1877F2] hover:text-white"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  className="h-3.5 w-3.5 fill-current"
+                  aria-hidden="true"
+                >
+                  <path d="M13.5 9H16l.5-3h-3V4.5c0-.9.3-1.5 1.5-1.5h1.5V.3C16.2.2 15.1 0 13.8 0 11.2 0 9.5 1.6 9.5 4.4V6H7v3h2.5v9h4V9Z" />
+                </svg>
+                Facebook
+              </a>
             </div>
           </div>
 
@@ -160,6 +178,25 @@ export function Footer() {
         </div>
 
         <div className="kantha-stitch text-[#D49B35]/60" />
+
+        {/* Legal Links */}
+        <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 border-b border-[#DFD3BE] py-4 text-xs text-[#4A4136]">
+          <Link href="/terms" className="hover:text-[#8E1B24] hover:underline">
+            Terms &amp; Conditions
+          </Link>
+          <span aria-hidden="true" className="text-[#D49B35]">•</span>
+          <Link href="/privacy" className="hover:text-[#8E1B24] hover:underline">
+            Privacy Policy
+          </Link>
+          <span aria-hidden="true" className="text-[#D49B35]">•</span>
+          <Link href="/refund-policy" className="hover:text-[#8E1B24] hover:underline">
+            Return &amp; Refund Policy
+          </Link>
+          <span aria-hidden="true" className="text-[#D49B35]">•</span>
+          <Link href="/shipping-policy" className="hover:text-[#8E1B24] hover:underline">
+            Shipping &amp; Pickup
+          </Link>
+        </div>
 
         <div className="flex flex-col items-center justify-between gap-2 py-5 text-center text-xs text-[#4A4136] sm:flex-row sm:text-left">
           <p>

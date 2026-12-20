@@ -29,16 +29,47 @@ export function Hero() {
       ref={ref}
       className="grain relative isolate flex flex-col overflow-hidden bg-[#2A0A0E] text-[#FAF5EC] lg:min-h-[92svh]"
     >
-      {/* Brand backdrop: deep maroon with warm glow behind the product */}
-      <div className="absolute inset-0 -z-10" aria-hidden="true">
+      {/* Brand backdrop: deep maroon with warm glow and rotating alpana motif */}
+      <div className="absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_75%_45%,#6B1A24_0%,#3A0F15_45%,#2A0A0E_80%)]" />
         <Image
           src="/images/stitch/hero-benarasi-editorial.png"
           alt=""
           fill
           sizes="100vw"
-          className="object-cover opacity-[0.07] mix-blend-screen"
+          className="object-cover opacity-[0.06] mix-blend-screen"
         />
+        <motion.div
+          animate={{ rotate: 360 }}
+          transition={{ duration: 90, repeat: Infinity, ease: "linear" }}
+          className="pointer-events-none absolute top-1/2 left-1/2 h-[680px] w-[680px] -translate-x-1/2 -translate-y-1/2 opacity-[0.14] motion-reduce:animate-none sm:h-[920px] sm:w-[920px] lg:left-[38%]"
+        >
+          <svg viewBox="0 0 400 400" className="h-full w-full text-[#E2A83A]" fill="none">
+            <circle cx="200" cy="200" r="185" stroke="currentColor" strokeWidth="0.8" strokeDasharray="4 6" />
+            <circle cx="200" cy="200" r="155" stroke="currentColor" strokeWidth="1" />
+            <circle cx="200" cy="200" r="120" stroke="currentColor" strokeWidth="0.75" strokeDasharray="2 5" />
+            <circle cx="200" cy="200" r="82" stroke="currentColor" strokeWidth="0.9" />
+            {Array.from({ length: 16 }).map((_, i) => (
+              <g key={i} transform={`rotate(${i * 22.5} 200 200)`}>
+                <path
+                  d="M200 20 C212 52, 212 85, 200 112 C188 85, 188 52, 200 20 Z"
+                  stroke="currentColor"
+                  strokeWidth="0.85"
+                />
+                <circle cx="200" cy="14" r="2.5" fill="currentColor" />
+              </g>
+            ))}
+            {Array.from({ length: 8 }).map((_, i) => (
+              <g key={`inner-${i}`} transform={`rotate(${i * 45} 200 200)`}>
+                <path
+                  d="M200 120 Q218 150 200 180 Q182 150 200 120 Z"
+                  stroke="currentColor"
+                  strokeWidth="0.9"
+                />
+              </g>
+            ))}
+          </svg>
+        </motion.div>
       </div>
 
       <div className="mx-auto flex w-full max-w-[1440px] flex-1 flex-col items-center gap-10 px-5 pt-10 pb-10 sm:px-8 lg:flex-row lg:gap-8 lg:px-12 lg:pt-12 lg:pb-16">

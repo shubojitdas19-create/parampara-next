@@ -46,9 +46,53 @@ const hindSiliguri = Hind_Siliguri({
 });
 
 export const metadata: Metadata = {
-  title: "পরম্পরা (Parampara) — সাজ ও সজ্জার ঐতিহ্যে গড়া | Belghoria, Kolkata",
+  metadataBase: new URL("https://parampara-next-five.vercel.app"),
+  title: {
+    default: "পরম্পরা (Parampara) — সাজ ও সজ্জার ঐতিহ্যে গড়া | Belghoria, Kolkata",
+    template: "%s | পরম্পরা (Parampara)",
+  },
   description:
-    "30 years of heritage in Belghoria, Kolkata. Silk Mark certified sarees, Bandhan Benarasi bridal studio, readymade garments, Woolmark winter wear, and home furnishings.",
+    "30 years of trust at 64/1A Feeder Road, Belghoria, Kolkata. Silk Mark pure sarees, Bandhan Benarasi bridal studio, branded readymade garments, Woolmark winter wear, and home furnishings.",
+  keywords: [
+    "Parampara",
+    "পরম্পরা",
+    "Bandhan Benarasi",
+    "Belghoria saree store",
+    "Kolkata saree showroom",
+    "Silk Mark sarees",
+    "Dhakai Jamdani",
+    "Kanchipuram",
+    "Woolmark winter wear",
+    "Variety Textile Agency",
+  ],
+  authors: [{ name: "Parampara (Variety Textile Agency)" }],
+  openGraph: {
+    type: "website",
+    locale: "en_IN",
+    siteName: "Parampara (পরম্পরা) — Belghoria",
+    title: "পরম্পরা (Parampara) — Clothing with the Tradition • Belghoria, Kolkata",
+    description:
+      "30 years of trust • Silk Mark 100% Pure Sarees, Bandhan Benarasi Bridal Studio, Readymade, Woolmark Winter Wear & Home Bedding. 64/1A Feeder Road, Belghoria (033 2544 0942).",
+    images: [
+      {
+        url: "/images/og-visiting-card.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Parampara (পরম্পরা) — Belghoria Flagship Store Visiting Card",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "পরম্পরা (Parampara) — সাজ ও সজ্জার ঐতিহ্যে গড়া",
+    description:
+      "30 years of trust in Belghoria, Kolkata. Silk Mark sarees, Bandhan Benarasi, readymade & home furnishings.",
+    images: ["/images/og-visiting-card.jpg"],
+  },
+  icons: {
+    icon: "/icon.png",
+    apple: "/apple-icon.png",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
