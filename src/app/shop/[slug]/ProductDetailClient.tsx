@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { useCart } from "@/context/CartContext";
 import { ProductCard } from "@/components/parampara/ProductCard";
+import { VideoDrapingModal } from "@/components/parampara/VideoDrapingModal";
 import { PRODUCTS, STORE_INFO, formatINR, type Product } from "@/lib/data";
 import { cn } from "@/lib/utils";
 
@@ -236,8 +237,12 @@ export function ProductDetailClient({ product }: { product: Product }) {
             className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#2E6B40]/40 bg-[#FDFBF7] px-6 py-3 text-xs font-semibold text-[#2E6B40] transition-colors hover:bg-[#2E6B40] hover:text-white"
           >
             <MessageCircle className="h-4 w-4" />
-            Inquire on WhatsApp / Request Video Call Draping
+            Inquire on WhatsApp
           </a>
+
+          <div className="mt-2.5">
+            <VideoDrapingModal productTitle={product.title} />
+          </div>
 
           {/* Showroom Availability */}
           <div className="mt-6 flex items-start gap-3 rounded-xl border border-[#DFD3BE] bg-[#F0E6D2]/60 p-4 text-xs">

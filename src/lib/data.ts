@@ -167,7 +167,7 @@ export const PRODUCTS: Product[] = [
     dimensions: "5.5m Saree + 0.9m Blouse Piece",
     care: "Dry clean only.",
     description:
-      "Designed specifically for Boubhat receptions—soft pastel rose woven with luminous gold butis for effortless evening grace.",
+      "Designed specifically for বৌভাত (Boubhat) receptions—soft pastel rose woven with luminous gold butis for effortless evening grace.",
     descriptionBn:
       "বৌভাতের সন্ধ্যার জন্য বিশেষভাবে বোনা হালকা গোলাপি ও সোনালি জরির বেনারসি।",
     featured: true,
@@ -562,7 +562,7 @@ export const PRODUCTS: Product[] = [
 export const COLLECTIONS: CollectionItem[] = [
   {
     slug: "bandhan-bridal",
-    title: "Bandhan Bridal & Boubhat",
+    title: "Bandhan বিয়ে (Biye) & বৌভাত (Boubhat)",
     titleBn: "বন্ধন বিবাহ ও বৌভাত সম্ভার",
     subtitle: "Own-design handwoven Katan & Zari Benarasis crafted for the auspicious pheras.",
     image: "/images/stitch/lookbook-bridal.png",

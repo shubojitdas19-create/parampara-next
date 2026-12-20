@@ -76,8 +76,9 @@ export function BandhanBenarasiSpotlight() {
             <Reveal delay={0.1}>
               <p className="max-w-lg text-base leading-relaxed text-[#5C5346]">
                 Own-design, handwoven Benarasis from Parampara&apos;s master weavers.
-                Certified pure silk with timeless kadwa zari, made for your wedding and
-                boubhat.
+                Certified pure silk with timeless kadwa zari, crafted for your{" "}
+                <span className="font-bangla font-semibold text-[#8E1B24]">বিয়ে</span> (Biye) and{" "}
+                <span className="font-bangla font-semibold text-[#8E1B24]">বৌভাত</span> (Boubhat).
               </p>
             </Reveal>
             <div className="mt-6 flex snap-x snap-mandatory scroll-px-1 gap-4 overflow-x-auto pb-3 scrollbar-none sm:grid sm:grid-cols-3 sm:overflow-visible">

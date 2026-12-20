@@ -6,6 +6,7 @@ import { Calendar, CheckCircle2, Sparkles } from "lucide-react";
 import { toast } from "sonner";
 import { Reveal } from "@/components/motion/MotionPrimitives";
 import { ProductCard } from "@/components/parampara/ProductCard";
+import { VideoDrapingModal } from "@/components/parampara/VideoDrapingModal";
 import { PRODUCTS, STORE_INFO } from "@/lib/data";
 
 export default function BandhanBenarasiPage() {
@@ -13,7 +14,7 @@ export default function BandhanBenarasiPage() {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [date, setDate] = useState("");
-  const [occasion, setOccasion] = useState("Wedding / Biye");
+  const [occasion, setOccasion] = useState("বিয়ে (Biye / Wedding)");
   const [booked, setBooked] = useState(false);
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -58,8 +59,17 @@ export default function BandhanBenarasiPage() {
               &ldquo;বিয়েতে না বৌভাতে? একথার মানে এই, বন্ধন ছাড়া কোনও বেনারসি কেনা নেই।&rdquo;
             </p>
             <p className="mt-3 text-sm leading-relaxed text-[#DFD3BE]">
-              Every Bandhan Benarasi is conceived in-house at Parampara and handwoven by master karigars—from auspicious Sindoor-red Katan phera heirlooms to luminous rose-gold Boubhat weaves.
+              Every Bandhan Benarasi is conceived in-house at Parampara and handwoven by master karigars—from auspicious Sindoor-red Katan{" "}
+              <span className="font-bangla font-semibold text-[#F5E9CC]">বিয়ে</span> (Biye) heirlooms to luminous rose-gold{" "}
+              <span className="font-bangla font-semibold text-[#F5E9CC]">বৌভাত</span> (Boubhat) weaves.
             </p>
+            <div className="mt-6">
+              <VideoDrapingModal
+                productTitle="Bandhan Benarasi Bridal Collection"
+                triggerLabel="Schedule 15-Min Live Video Draping"
+                triggerClassName="inline-flex items-center gap-2 rounded-full border border-[#E2A83A]/70 bg-[#FAF5EC]/10 px-5 py-2.5 text-xs font-semibold text-[#FAF5EC] transition-colors hover:bg-[#E2A83A] hover:text-[#1C1A17]"
+              />
+            </div>
           </Reveal>
 
           <Reveal delay={0.15} className="lg:col-span-6">
@@ -88,7 +98,7 @@ export default function BandhanBenarasiPage() {
             <span aria-hidden="true" className="h-px w-8 bg-[#D49B35]" />
           </div>
           <h2 className="font-display mt-2 text-3xl font-semibold text-[#1C1A17] sm:text-4xl">
-            Signature Bridal &amp; Boubhat Edit
+            Signature বিয়ে (Biye) &amp; বৌভাত (Boubhat) Edit
           </h2>
         </Reveal>
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
@@ -190,9 +200,9 @@ export default function BandhanBenarasiPage() {
                       onChange={(e) => setOccasion(e.target.value)}
                       className="mt-1.5 w-full rounded-lg border border-[#DFD3BE] bg-[#FAF5EC] px-3.5 py-2.5 text-sm focus:border-[#8E1B24] focus:outline-none"
                     >
-                      <option>Wedding / Biye</option>
-                      <option>Boubhat Reception</option>
-                      <option>Ashirbaad &amp; Trousseau</option>
+                      <option>বিয়ে (Biye / Wedding)</option>
+                      <option>বৌভাত (Boubhat Reception)</option>
+                      <option>আশীর্বাদ ও তত্ত্ব (Ashirbaad &amp; Trousseau)</option>
                     </select>
                   </div>
                 </div>

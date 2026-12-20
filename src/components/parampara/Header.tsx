@@ -103,13 +103,13 @@ export function Header() {
             </button>
 
             <Link href="/" className="group flex shrink-0 items-center gap-2 sm:gap-2.5">
-              <div className="relative h-9 w-9 shrink-0 overflow-hidden rounded-lg border border-[#D49B35]/60 bg-white p-0.5 shadow-xs transition-transform duration-300 group-hover:scale-105 sm:h-11 sm:w-11">
+              <div className="relative h-9 w-9 shrink-0 overflow-hidden rounded-lg border border-[#D49B35]/60 bg-[#FAF5EC] p-0.5 shadow-xs transition-transform duration-300 group-hover:scale-105 sm:h-11 sm:w-11">
                 <Image
-                  src="/images/parampara-logo.jpg"
+                  src="/images/parampara-logo-transparent.png"
                   alt="Parampara (পরম্পরা) Logo"
                   fill
                   sizes="44px"
-                  className="object-contain"
+                  className="object-contain p-0.5"
                   priority
                 />
               </div>
@@ -218,13 +218,13 @@ export function Header() {
             >
               <div className="flex items-center justify-between border-b border-[#DFD3BE] bg-[#FAF5EC] px-5 py-4">
                 <div className="flex items-center gap-2.5">
-                  <div className="relative h-9 w-9 overflow-hidden rounded-md border border-[#D49B35]/60 bg-white">
+                  <div className="relative h-9 w-9 overflow-hidden rounded-md border border-[#D49B35]/60 bg-[#FAF5EC]">
                     <Image
-                      src="/images/parampara-logo.jpg"
+                      src="/images/parampara-logo-transparent.png"
                       alt="Parampara"
                       fill
                       sizes="36px"
-                      className="object-contain"
+                      className="object-contain p-0.5"
                     />
                   </div>
                   <div>

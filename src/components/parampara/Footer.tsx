@@ -49,13 +49,13 @@ export function Footer() {
         <div className="grid grid-cols-2 gap-x-6 gap-y-8 py-8 sm:py-10 lg:grid-cols-12 lg:gap-8">
           <div className="col-span-2 flex flex-col items-center text-center lg:col-span-4 lg:items-start lg:text-left">
             <div className="flex items-center gap-3.5">
-              <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl border border-[#D49B35]/60 bg-white p-1">
+              <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl border border-[#D49B35]/60 bg-[#FAF5EC] p-1">
                 <Image
-                  src="/images/parampara-logo.jpg"
+                  src="/images/parampara-logo-transparent.png"
                   alt="Parampara logo"
                   fill
                   sizes="56px"
-                  className="object-contain"
+                  className="object-contain p-0.5"
                 />
               </div>
               <div className="text-left">

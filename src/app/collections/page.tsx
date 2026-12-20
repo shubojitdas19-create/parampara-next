@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Reveal } from "@/components/motion/MotionPrimitives";
 import { SectionHeading } from "@/components/parampara/SectionHeading";
+import { TrousseauFinderModal } from "@/components/parampara/TrousseauFinderModal";
 import { COLLECTIONS } from "@/lib/data";
 
 export const metadata = {
@@ -24,6 +25,9 @@ export default function CollectionsPage() {
           <p className="mx-auto mt-3 max-w-2xl text-sm text-[#5C5346]">
             Every season in Bengal brings its own weave and warmth. Select a lookbook below to explore handpicked pieces across all four departments.
           </p>
+          <div className="mt-5">
+            <TrousseauFinderModal />
+          </div>
         </SectionHeading>
       </Reveal>
 

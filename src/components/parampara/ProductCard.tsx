@@ -1,10 +1,11 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Heart, ShoppingBag } from "lucide-react";
+import { Eye, Heart, ShoppingBag } from "lucide-react";
 import { useCart } from "@/context/CartContext";
+import { QuickViewModal } from "@/components/parampara/QuickViewModal";
 import { formatINR, type Product } from "@/lib/data";
 import { cn } from "@/lib/utils";
 
@@ -18,6 +19,7 @@ export function ProductCard({
   priority?: boolean;
 }) {
   const { addToCart, toggleWishlist, isWishlisted } = useCart();
+  const [quickViewOpen, setQuickViewOpen] = useState(false);
   const saved = isWishlisted(product.id);
 
   return (
@@ -56,20 +58,31 @@ export function ProductCard({
           </span>
         )}
 
-        {/* Wishlist Heart */}
-        <button
-          type="button"
-          onClick={() => toggleWishlist(product)}
-          aria-label={saved ? "Remove from wishlist" : "Save to wishlist"}
-          className={cn(
-            "absolute top-2.5 right-2.5 flex h-8 w-8 items-center justify-center rounded-full border transition-all",
-            saved
-              ? "border-[#8E1B24] bg-[#8E1B24] text-white"
-              : "border-[#DFD3BE] bg-[#FAF5EC]/90 text-[#1C1A17] hover:border-[#8E1B24] hover:text-[#8E1B24]"
-          )}
-        >
-          <Heart className={cn("h-3.5 w-3.5", saved && "fill-current")} />
-        </button>
+        {/* Wishlist Heart & Quick View */}
+        <div className="absolute top-2.5 right-2.5 flex flex-col gap-1.5">
+          <button
+            type="button"
+            onClick={() => toggleWishlist(product)}
+            aria-label={saved ? "Remove from wishlist" : "Save to wishlist"}
+            className={cn(
+              "flex h-8 w-8 items-center justify-center rounded-full border transition-all",
+              saved
+                ? "border-[#8E1B24] bg-[#8E1B24] text-white"
+                : "border-[#DFD3BE] bg-[#FAF5EC]/90 text-[#1C1A17] hover:border-[#8E1B24] hover:text-[#8E1B24]"
+            )}
+          >
+            <Heart className={cn("h-3.5 w-3.5", saved && "fill-current")} />
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setQuickViewOpen(true)}
+            aria-label={`Quick view ${product.title}`}
+            className="flex h-8 w-8 items-center justify-center rounded-full border border-[#DFD3BE] bg-[#FAF5EC]/90 text-[#1C1A17] transition-all hover:border-[#8E1B24] hover:text-[#8E1B24]"
+          >
+            <Eye className="h-3.5 w-3.5" />
+          </button>
+        </div>
 
         {/* Hover Quick-Add on Desktop */}
         <button
@@ -140,6 +153,12 @@ export function ProductCard({
           </button>
         </div>
       </div>
+
+      <QuickViewModal
+        product={product}
+        open={quickViewOpen}
+        onClose={() => setQuickViewOpen(false)}
+      />
     </div>
   );
 }
