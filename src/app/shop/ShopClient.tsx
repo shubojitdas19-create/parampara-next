@@ -271,8 +271,8 @@ export function ShopClient() {
             </div>
           ) : (
             <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-5">
-              {filteredProducts.map((product) => (
-                <ProductCard key={product.id} product={product} />
+              {filteredProducts.map((product, index) => (
+                <ProductCard key={product.id} product={product} priority={index < 3} />
               ))}
             </div>
           )}

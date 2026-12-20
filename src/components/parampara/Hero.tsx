@@ -1,174 +1,175 @@
 "use client";
 
-import React from "react";
+import React, { useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
-import { ArrowRight, Award, MapPin, ShieldCheck, Sparkles } from "lucide-react";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { ArrowRight, MapPin } from "lucide-react";
+import { Magnetic } from "@/components/motion/MotionPrimitives";
 
-const HERO_CARDS = [
-  {
-    src: "/images/saree-kanchipuram-wine.jpg",
-    title: "Kanchipuram Silk",
-    bn: "কাঞ্চিপুরম সিল্ক",
-    href: "/shop/wine-maroon-kanchipuram-silk",
-    className: "col-span-6 row-span-2 aspect-[3/4]",
-    delay: 0.15,
-  },
-  {
-    src: "/images/stitch/hero-benarasi-editorial.png",
-    title: "Bandhan Benarasi",
-    bn: "বন্ধন বেনারসি",
-    href: "/bandhan-benarasi",
-    className: "col-span-6 aspect-[4/3]",
-    delay: 0.25,
-  },
-  {
-    src: "/images/saree-olive-matka-silk.jpg",
-    title: "Handloom Matka",
-    bn: "হ্যান্ডলুম মটকা",
-    href: "/shop/olive-maroon-matka-tussar-silk",
-    className: "col-span-6 aspect-[4/3]",
-    delay: 0.35,
-  },
-];
+const TRUST_MARKS = ["Silk Mark Certified", "30 Years of Trust", "Woolmark Certified"];
 
 export function Hero() {
+  const ref = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start start", "end start"],
+  });
+  const imageY = useTransform(scrollYProgress, [0, 1], ["0%", "8%"]);
+  const textY = useTransform(scrollYProgress, [0, 1], ["0%", "-8%"]);
+
+  const fade = (delay: number) => ({
+    initial: { opacity: 0, y: 24 },
+    animate: { opacity: 1, y: 0 },
+    transition: { duration: 0.9, delay, ease: [0.22, 1, 0.36, 1] as const },
+  });
+
   return (
-    <section className="relative overflow-hidden border-b border-[#DFD3BE] bg-gradient-to-b from-[#FAF5EC] via-[#FAF5EC] to-[#F0E6D2]/60">
-      {/* Subtle decorative kantha top thread */}
-      <div className="kantha-stitch text-[#D49B35]/60" aria-hidden="true" />
+    <section
+      ref={ref}
+      className="grain relative isolate flex flex-col overflow-hidden bg-[#2A0A0E] text-[#FAF5EC] lg:min-h-[92svh]"
+    >
+      {/* Brand backdrop: deep maroon with warm glow behind the product */}
+      <div className="absolute inset-0 -z-10" aria-hidden="true">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_75%_45%,#6B1A24_0%,#3A0F15_45%,#2A0A0E_80%)]" />
+        <Image
+          src="/images/stitch/hero-benarasi-editorial.png"
+          alt=""
+          fill
+          sizes="100vw"
+          className="object-cover opacity-[0.07] mix-blend-screen"
+        />
+      </div>
 
-      <div className="mx-auto grid max-w-[1440px] grid-cols-1 items-center gap-10 px-4 py-10 sm:px-6 sm:py-14 lg:grid-cols-12 lg:gap-12 lg:px-8 lg:py-20">
-        {/* Left Copy */}
+      <div className="mx-auto flex w-full max-w-[1440px] flex-1 flex-col items-center gap-10 px-5 pt-10 pb-10 sm:px-8 lg:flex-row lg:gap-8 lg:px-12 lg:pt-12 lg:pb-16">
+        {/* Brand + message */}
         <motion.div
-          initial={false}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-          className="lg:col-span-6"
+          style={{ y: textY }}
+          className="flex w-full flex-col items-start motion-reduce:!transform-none lg:w-[55%]"
         >
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#D49B35]/60 bg-[#FDFBF7] px-3.5 py-1.5 shadow-2xs">
-            <Sparkles className="h-3.5 w-3.5 text-[#8E1B24]" />
-            <span className="font-bangla text-xs font-semibold text-[#8E1B24] sm:text-sm">
-              সাজ ও সজ্জার ঐতিহ্যে গড়া • ৩০ বছরের বিশ্বাস
-            </span>
-          </div>
+          <motion.p
+            {...fade(0.2)}
+            className="flex items-center gap-3 text-[11px] font-semibold tracking-[0.3em] text-[#E2A83A] uppercase sm:text-xs"
+          >
+            <span className="h-px w-8 bg-[#E2A83A]" aria-hidden="true" />
+            Belghoria, Kolkata &middot; Since 1995
+          </motion.p>
 
-          <h1 className="font-display mt-5 text-[2.25rem] leading-[1.08] font-semibold tracking-tight text-[#1C1A17] sm:text-5xl lg:text-[3.5rem]">
-            Where every weave{" "}
-            <span className="relative inline-block text-[#8E1B24]">
-              carries a Bengal
-              <svg
-                viewBox="0 0 300 14"
-                preserveAspectRatio="none"
-                className="absolute -bottom-1 left-0 h-2.5 w-full text-[#D49B35]"
-                aria-hidden="true"
-              >
-                <path
-                  d="M2 9 C 50 2, 110 13, 175 6 S 250 10, 298 3"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="3.2"
-                  strokeLinecap="round"
-                />
-              </svg>
-            </span>
-            .
-          </h1>
-
-          <p className="font-bangla-serif mt-4 text-xl text-[#8E1B24] sm:text-2xl">
-            ঐতিহ্য ও আধুনিকতার মেলবন্ধন — শাড়ি থেকে সংসারের সম্পূর্ণ সম্ভার
-          </p>
-
-          <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#5C5346] sm:text-base">
-            Belghoria&rsquo;s trusted family departmental store for 30 years. Discover{" "}
-            <strong className="font-semibold text-[#1C1A17]">Silk Mark</strong> handwoven sarees, our signature{" "}
-            <strong className="font-semibold text-[#1C1A17]">Bandhan Benarasi</strong> bridal studio, branded readymade garments, Woolmark winter wear, and home furnishings.
-          </p>
-
-          {/* CTAs */}
-          <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
-            <Link
-              href="/shop?department=sarees"
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#8E1B24] px-7 py-3.5 text-sm font-semibold text-[#FAF5EC] shadow-sm transition-all hover:bg-[#A9202B] hover:shadow-md"
+          <motion.h1 {...fade(0.4)} className="mt-5">
+            <span
+              lang="bn"
+              className="font-bangla-serif block text-[clamp(4.25rem,17vw,10.5rem)] leading-[1.15] font-extrabold text-[#E2A83A] drop-shadow-[0_4px_24px_rgba(0,0,0,0.35)]"
             >
-              <span>Explore Sarees</span>
-              <ArrowRight className="h-4 w-4" />
-            </Link>
+              পরম্পরা
+            </span>
+            <span className="font-display mt-1 block text-[clamp(1.75rem,6vw,3.75rem)] leading-none font-semibold tracking-[0.32em] text-[#FAF5EC] uppercase">
+              Parampara
+            </span>
+          </motion.h1>
+
+          <motion.p
+            {...fade(0.65)}
+            lang="bn"
+            className="font-bangla mt-6 text-xl font-bold text-[#FAF5EC] sm:text-3xl"
+          >
+            সাজ ও সজ্জার ঐতিহ্যে গড়া
+          </motion.p>
+
+          <motion.p
+            {...fade(0.8)}
+            className="mt-3 max-w-md text-base leading-relaxed text-[#FAF5EC]/80"
+          >
+            Handwoven sarees, bridal Bandhan Benarasi and a complete family wardrobe,
+            from Belghoria&rsquo;s most trusted store.
+          </motion.p>
+
+          <motion.div
+            {...fade(0.95)}
+            className="mt-8 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:items-center"
+          >
+            <Magnetic className="max-sm:block">
+              <Link
+                href="/shop?department=sarees"
+                className="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#D49B35] px-8 py-4 text-sm font-semibold tracking-wide text-[#2A0A0E] transition-colors hover:bg-[#E2A83A] sm:w-auto"
+              >
+                Explore Collections
+                <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+              </Link>
+            </Magnetic>
             <Link
               href="/about"
-              className="inline-flex items-center justify-center gap-2 rounded-full border border-[#8E1B24]/40 bg-[#FDFBF7] px-6 py-3.5 text-sm font-semibold text-[#1C1A17] transition-colors hover:border-[#8E1B24] hover:bg-[#F0E6D2]"
+              className="inline-flex items-center justify-center gap-2 rounded-full border border-[#FAF5EC]/40 px-7 py-4 text-sm font-semibold tracking-wide text-[#FAF5EC] transition-colors hover:border-[#FAF5EC] hover:bg-[#FAF5EC]/10"
             >
-              <MapPin className="h-4 w-4 text-[#8E1B24]" />
-              <span>Visit Belghoria Store</span>
+              <MapPin className="h-4 w-4 text-[#E2A83A]" />
+              Visit Showroom
             </Link>
-          </div>
-
-          {/* Trust Pills */}
-          <div className="mt-8 flex flex-wrap items-center gap-3 border-t border-[#DFD3BE] pt-6">
-            <div className="flex items-center gap-2 rounded-lg border border-[#DFD3BE] bg-[#FDFBF7] px-3 py-2">
-              <div className="relative h-6 w-6 overflow-hidden rounded-xs">
-                <Image
-                  src="/images/silk-mark-badge.jpg"
-                  alt="Silk Mark 100% Pure"
-                  fill
-                  sizes="24px"
-                  className="object-contain"
-                />
-              </div>
-              <span className="text-xs font-semibold text-[#1C1A17]">Silk Mark 100% Pure</span>
-            </div>
-
-            <div className="flex items-center gap-2 rounded-lg border border-[#DFD3BE] bg-[#FDFBF7] px-3 py-2">
-              <Award className="h-4 w-4 text-[#D49B35]" />
-              <span className="text-xs font-semibold text-[#1C1A17]">30 Years Legacy</span>
-            </div>
-
-            <div className="flex items-center gap-2 rounded-lg border border-[#DFD3BE] bg-[#FDFBF7] px-3 py-2">
-              <ShieldCheck className="h-4 w-4 text-[#8E1B24]" />
-              <span className="text-xs font-semibold text-[#1C1A17]">Woolmark Certified</span>
-            </div>
-          </div>
+          </motion.div>
         </motion.div>
 
-        {/* Right Editorial Collage */}
-        <div className="lg:col-span-6">
-          <div className="grid grid-cols-12 gap-3 sm:gap-4">
-            {HERO_CARDS.map((card) => (
-              <motion.div
-                key={card.title}
-                initial={false}
-                animate={{ opacity: 1, y: 0 }}
-                whileHover={{ y: -4 }}
-                className={card.className}
-              >
-                <Link
-                  href={card.href}
-                  className="saree-paar group relative block h-full w-full overflow-hidden rounded-xl bg-[#F0E6D2]"
-                >
-                  <Image
-                    src={card.src}
-                    alt={card.title}
-                    fill
-                    priority
-                    sizes="(max-width: 1024px) 50vw, 25vw"
-                    className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#1C1A17]/80 via-[#1C1A17]/10 to-transparent" />
-                  <div className="absolute inset-x-3 bottom-3 text-[#FAF5EC]">
-                    <p className="font-bangla text-[11px] font-medium text-[#E2A83A]">
-                      {card.bn}
-                    </p>
-                    <p className="font-display text-sm font-semibold sm:text-base">
-                      {card.title}
-                    </p>
-                  </div>
-                </Link>
-              </motion.div>
-            ))}
-          </div>
-        </div>
+        {/* Product highlight */}
+        <motion.div
+          style={{ y: imageY }}
+          className="relative flex w-full justify-center motion-reduce:!transform-none lg:w-[45%] lg:justify-end"
+        >
+          <motion.div
+            initial={{ opacity: 0, scale: 0.94 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 1.2, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
+            className="relative w-full max-w-[340px] sm:max-w-[400px] lg:max-w-[460px]"
+          >
+            <div
+              className="absolute -inset-3 rounded-t-[999px] rounded-b-3xl border border-[#D49B35]/50"
+              aria-hidden="true"
+            />
+            <div className="relative aspect-[4/5] overflow-hidden rounded-t-[999px] rounded-b-2xl bg-[#3A0F15]">
+              <Image
+                src="/images/stitch/bandhan-bridal-hero.png"
+                alt="Bride draped in a crimson and gold Bandhan Benarasi saree"
+                fill
+                priority
+                sizes="(min-width: 1024px) 460px, 400px"
+                className="animate-ken-burns object-cover object-[center_15%]"
+              />
+              <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[#2A0A0E]/70 to-transparent" />
+            </div>
+
+            <Link
+              href="/bandhan-benarasi"
+              className="group absolute right-2 bottom-6 left-2 flex items-center justify-between gap-3 rounded-xl border border-[#FAF5EC]/25 bg-[#2A0A0E]/75 px-4 py-3 backdrop-blur-md transition-colors hover:bg-[#2A0A0E]/90 sm:right-[-1.5rem] sm:left-auto sm:min-w-[250px] lg:bottom-10"
+            >
+              <div>
+                <p className="text-[10px] font-semibold tracking-[0.28em] text-[#E2A83A] uppercase">
+                  Featured Collection
+                </p>
+                <p className="font-display text-lg leading-tight font-semibold">
+                  Bandhan Benarasi
+                </p>
+                <p lang="bn" className="font-bangla text-sm font-bold text-[#FAF5EC]/85">
+                  বিয়ের বেনারসি
+                </p>
+              </div>
+              <ArrowRight className="h-5 w-5 shrink-0 text-[#E2A83A] transition-transform group-hover:translate-x-1" />
+            </Link>
+          </motion.div>
+        </motion.div>
       </div>
+
+      {/* Bottom trust strip */}
+      <motion.div
+        {...fade(1.2)}
+        className="border-t border-[#FAF5EC]/15 bg-[#2A0A0E]/60"
+      >
+        <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-6 px-5 py-4 sm:px-8 lg:px-12">
+          <ul className="flex flex-wrap items-center gap-x-8 gap-y-1 text-[11px] font-semibold tracking-[0.2em] text-[#FAF5EC]/80 uppercase">
+            {TRUST_MARKS.map((mark) => (
+              <li key={mark} className="flex items-center gap-2.5">
+                <span className="h-1 w-1 rounded-full bg-[#D49B35]" aria-hidden="true" />
+                {mark}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </motion.div>
     </section>
   );
 }

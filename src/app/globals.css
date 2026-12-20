@@ -72,7 +72,7 @@
   --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
   --font-sans: var(--font-work), ui-sans-serif, system-ui, sans-serif;
   --font-bangla: var(--font-hind), var(--font-tiro), sans-serif;
-  --font-bangla-serif: var(--font-tiro), var(--font-hind), serif;
+  --font-bangla-serif: var(--font-noto-bn), var(--font-hind), serif;
 }
 
 @layer base {
@@ -122,7 +122,80 @@
   background-size: 200% 100%;
 }
 
+@utility grain {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.07;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+}
+
+@utility shadow-soft {
+  box-shadow:
+    0 1px 2px rgba(28, 26, 23, 0.04),
+    0 12px 32px -12px rgba(28, 26, 23, 0.18);
+}
+
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@utility link-underline {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -3px;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  &:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+}
+
 /* ---------- Motion ---------- */
+@keyframes ken-burns {
+  from {
+    transform: scale(1.02);
+  }
+  to {
+    transform: scale(1.14);
+  }
+}
+
+@keyframes scroll-cue {
+  0% {
+    transform: translateY(-100%);
+  }
+  60%,
+  100% {
+    transform: translateY(100%);
+  }
+}
+
+.animate-ken-burns {
+  animation: ken-burns 22s ease-out forwards;
+}
+
+.animate-scroll-cue {
+  animation: scroll-cue 2.2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
 @keyframes marquee {
   from {
     transform: translateX(0);
@@ -153,6 +226,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee,
+  .animate-ken-burns,
+  .animate-scroll-cue,
   .animate-fade-up {
     animation: none;
     opacity: 1;

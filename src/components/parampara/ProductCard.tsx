@@ -11,9 +11,11 @@ import { cn } from "@/lib/utils";
 export function ProductCard({
   product,
   dark = false,
+  priority = false,
 }: {
   product: Product;
   dark?: boolean;
+  priority?: boolean;
 }) {
   const { addToCart, toggleWishlist, isWishlisted } = useCart();
   const saved = isWishlisted(product.id);
@@ -34,6 +36,7 @@ export function ProductCard({
             src={product.image}
             alt={product.title}
             fill
+            priority={priority}
             sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
             className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.04]"
           />
@@ -97,7 +100,7 @@ export function ProductCard({
           </Link>
           <p
             className={cn(
-              "font-bangla mt-0.5 line-clamp-1 text-xs",
+              "font-bangla mt-0.5 line-clamp-1 text-sm font-semibold",
               dark ? "text-[#F5E9CC]/85" : "text-[#5C5346]"
             )}
           >

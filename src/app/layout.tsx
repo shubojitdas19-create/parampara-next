@@ -1,8 +1,14 @@
 import type { Metadata } from "next";
-import { Fraunces, Work_Sans, Tiro_Bangla, Hind_Siliguri } from "next/font/google";
+import {
+  Fraunces,
+  Work_Sans,
+  Tiro_Bangla,
+  Hind_Siliguri,
+  Noto_Serif_Bengali,
+} from "next/font/google";
 import { Toaster } from "sonner";
 import { CartProvider } from "@/context/CartContext";
-import { ZariScrollThread } from "@/components/motion/MotionPrimitives";
+import { MotionProvider, ZariScrollThread } from "@/components/motion/MotionPrimitives";
 import { AnnouncementBar } from "@/components/parampara/AnnouncementBar";
 import { Header } from "@/components/parampara/Header";
 import { CartDrawer } from "@/components/parampara/CartDrawer";
@@ -27,6 +33,12 @@ const tiroBangla = Tiro_Bangla({
   subsets: ["bengali"],
 });
 
+const notoSerifBengali = Noto_Serif_Bengali({
+  weight: ["500", "600", "700", "800"],
+  variable: "--font-noto-bn",
+  subsets: ["bengali"],
+});
+
 const hindSiliguri = Hind_Siliguri({
   weight: ["400", "500", "600", "700"],
   variable: "--font-hind",
@@ -43,19 +55,21 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${fraunces.variable} ${workSans.variable} ${tiroBangla.variable} ${hindSiliguri.variable} h-full antialiased`}
+      className={`${fraunces.variable} ${workSans.variable} ${tiroBangla.variable} ${hindSiliguri.variable} ${notoSerifBengali.variable} h-full antialiased`}
     >
       <body className="paper-weave min-h-full flex flex-col font-sans bg-background text-foreground">
-        <CartProvider>
-          <ZariScrollThread />
-          <AnnouncementBar />
-          <Header />
-          <main className="flex-1">{children}</main>
-          <Footer />
-          <CartDrawer />
-          <MobileBottomNav />
-          <Toaster position="bottom-right" richColors />
-        </CartProvider>
+        <MotionProvider>
+          <CartProvider>
+            <ZariScrollThread />
+            <AnnouncementBar />
+            <Header />
+            <main className="flex-1">{children}</main>
+            <Footer />
+            <CartDrawer />
+            <MobileBottomNav />
+            <Toaster position="bottom-right" richColors />
+          </CartProvider>
+        </MotionProvider>
       </body>
     </html>
   );

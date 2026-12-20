@@ -1,8 +1,21 @@
 "use client";
 
-import React, { useState } from "react";
-import { motion, useScroll, useSpring } from "framer-motion";
+import React, { useEffect, useRef, useState } from "react";
+import {
+  animate,
+  motion,
+  MotionConfig,
+  useInView,
+  useMotionValue,
+  useScroll,
+  useSpring,
+  useTransform,
+} from "framer-motion";
 import { cn } from "@/lib/utils";
+
+export function MotionProvider({ children }: { children: React.ReactNode }) {
+  return <MotionConfig reducedMotion="user">{children}</MotionConfig>;
+}
 
 /**
  * Fine Zari-gold scroll progress thread at the top of the viewport.
@@ -40,14 +53,159 @@ export function Reveal({
 }) {
   return (
     <motion.div
-      initial={{ opacity: 0.92, y: Math.min(y, 12) }}
+      initial={{ opacity: 0, y: y * 1.5 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: "some" }}
-      transition={{ duration: 0.45, delay, ease: [0.22, 1, 0.36, 1] }}
+      viewport={{ once: true, amount: 0.1, margin: "0px 0px -40px 0px" }}
+      transition={{ duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] }}
       className={className}
     >
       {children}
     </motion.div>
+  );
+}
+
+/**
+ * Word-by-word headline reveal; each word slides up from a mask.
+ */
+export function RevealText({
+  text,
+  className,
+  delay = 0,
+  stagger = 0.07,
+  inView = false,
+}: {
+  text: string;
+  className?: string;
+  delay?: number;
+  stagger?: number;
+  inView?: boolean;
+}) {
+  const words = text.split(" ");
+  const target = { y: "0%" };
+  return (
+    <span className={className} aria-label={text}>
+      {words.map((word, i) => (
+        <span
+          key={`${word}-${i}`}
+          aria-hidden="true"
+          className="inline-block overflow-hidden pb-[0.12em] align-bottom"
+        >
+          <motion.span
+            className="inline-block"
+            initial={{ y: "110%" }}
+            {...(inView ? { whileInView: target, viewport: { once: true } } : { animate: target })}
+            transition={{
+              duration: 0.9,
+              delay: delay + i * stagger,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+          >
+            {word}
+          </motion.span>
+          {i < words.length - 1 ? "\u00A0" : null}
+        </span>
+      ))}
+    </span>
+  );
+}
+
+/**
+ * Scroll-linked vertical parallax wrapper for images (fills its parent).
+ */
+export function ParallaxImage({
+  children,
+  className,
+  distance = 60,
+}: {
+  children: React.ReactNode;
+  className?: string;
+  distance?: number;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start end", "end start"],
+  });
+  const y = useTransform(scrollYProgress, [0, 1], [-distance, distance]);
+  return (
+    <div ref={ref} className={cn("absolute inset-0 overflow-hidden", className)}>
+      <motion.div
+        style={{ y }}
+        className="absolute inset-x-0 -inset-y-[15%] will-change-transform motion-reduce:!transform-none"
+      >
+        {children}
+      </motion.div>
+    </div>
+  );
+}
+
+/**
+ * Button/link wrapper that gently follows the cursor (desktop only).
+ */
+export function Magnetic({
+  children,
+  className,
+  strength = 0.25,
+}: {
+  children: React.ReactNode;
+  className?: string;
+  strength?: number;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const x = useMotionValue(0);
+  const y = useMotionValue(0);
+  const sx = useSpring(x, { stiffness: 220, damping: 18 });
+  const sy = useSpring(y, { stiffness: 220, damping: 18 });
+  return (
+    <motion.div
+      ref={ref}
+      style={{ x: sx, y: sy }}
+      className={cn("inline-block", className)}
+      onMouseMove={(e) => {
+        const r = ref.current?.getBoundingClientRect();
+        if (!r) return;
+        x.set((e.clientX - (r.left + r.width / 2)) * strength);
+        y.set((e.clientY - (r.top + r.height / 2)) * strength);
+      }}
+      onMouseLeave={() => {
+        x.set(0);
+        y.set(0);
+      }}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+/**
+ * Number that counts up once when scrolled into view.
+ */
+export function CountUp({
+  to,
+  suffix = "",
+  className,
+}: {
+  to: number;
+  suffix?: string;
+  className?: string;
+}) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const inView = useInView(ref, { once: true });
+  const [value, setValue] = useState(0);
+  useEffect(() => {
+    if (!inView) return;
+    const controls = animate(0, to, {
+      duration: 1.6,
+      ease: [0.22, 1, 0.36, 1],
+      onUpdate: (v) => setValue(Math.round(v)),
+    });
+    return () => controls.stop();
+  }, [inView, to]);
+  return (
+    <span ref={ref} className={className}>
+      {value}
+      {suffix}
+    </span>
   );
 }
 
@@ -67,37 +225,28 @@ export function BilingualNavLabel({
   active?: boolean;
   className?: string;
 }) {
-  const [hovered, setHovered] = useState(false);
-
   return (
     <span
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
       className={cn(
-        "relative inline-flex h-6 items-center overflow-hidden select-none",
+        "group/nav relative inline-flex h-7 items-center overflow-hidden select-none",
         className
       )}
     >
-      <motion.span
-        animate={{ y: hovered ? "-100%" : "0%", opacity: hovered ? 0 : 1 }}
-        transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-        className="inline-block whitespace-nowrap"
-      >
+      <span className="inline-block whitespace-nowrap transition-all duration-300 ease-out group-hover/nav:-translate-y-full group-hover/nav:opacity-0 group-focus-visible/nav:opacity-0">
         {en}
-      </motion.span>
-      <motion.span
-        aria-hidden={!hovered}
-        animate={{ y: hovered ? "0%" : "100%", opacity: hovered ? 1 : 0 }}
-        transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-        className="font-bangla absolute inset-0 flex items-center justify-center whitespace-nowrap font-semibold text-primary"
+      </span>
+      <span
+        aria-hidden="true"
+        className="font-bangla absolute inset-0 flex translate-y-full items-center justify-center font-bold whitespace-nowrap text-[#8E1B24] opacity-0 transition-all duration-300 ease-out group-hover/nav:translate-y-0 group-hover/nav:opacity-100"
       >
         {bn}
-      </motion.span>
-      <motion.span
+      </span>
+      <span
         aria-hidden="true"
-        animate={{ scaleX: hovered || active ? 1 : 0 }}
-        transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-        className="absolute inset-x-0 bottom-0 h-[1.5px] origin-left bg-[#D49B35]"
+        className={cn(
+          "absolute inset-x-0 bottom-0 h-[1.5px] origin-left bg-[#D49B35] transition-transform duration-300",
+          active ? "scale-x-100" : "scale-x-0 group-hover/nav:scale-x-100"
+        )}
       />
     </span>
   );

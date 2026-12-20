@@ -38,6 +38,14 @@ export function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState("");
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -69,8 +77,20 @@ export function Header() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 w-full border-b border-[#DFD3BE] bg-[#FAF5EC]/95 backdrop-blur-md">
-        <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-2 px-3 sm:h-20 sm:gap-3 sm:px-6 lg:px-8">
+      <header
+        className={cn(
+          "sticky top-0 z-40 w-full border-b transition-[background-color,box-shadow,border-color] duration-300",
+          scrolled
+            ? "border-[#DFD3BE] bg-[#FAF5EC]/80 shadow-[0_8px_30px_-12px_rgba(60,20,20,0.25)] backdrop-blur-xl"
+            : "border-[#DFD3BE]/70 bg-[#FAF5EC] backdrop-blur-md"
+        )}
+      >
+        <div
+          className={cn(
+            "mx-auto flex max-w-[1440px] items-center justify-between gap-2 px-3 transition-[height] duration-300 sm:gap-3 sm:px-6 lg:px-8",
+            scrolled ? "h-14 sm:h-16" : "h-16 sm:h-20"
+          )}
+        >
           {/* Left: Mobile Menu + Brand Logo */}
           <div className="flex min-w-0 items-center gap-2 sm:gap-3">
             <button
@@ -98,11 +118,11 @@ export function Header() {
                   <span className="font-display truncate text-base font-semibold tracking-tight text-[#1C1A17] sm:text-xl">
                     Parampara
                   </span>
-                  <span className="font-bangla-serif shrink-0 text-sm font-normal text-[#8E1B24] sm:text-lg">
+                  <span className="font-bangla-serif shrink-0 text-sm font-extrabold text-[#8E1B24] sm:text-lg">
                     পরম্পরা
                   </span>
                 </div>
-                <span className="font-bangla mt-0.5 hidden text-[11px] font-medium text-[#5C5346] sm:block">
+                <span className="font-bangla mt-0.5 hidden text-xs font-semibold text-[#5C5346] sm:block">
                   সাজ ও সজ্জার ঐতিহ্যে গড়া • Belghoria
                 </span>
               </div>
