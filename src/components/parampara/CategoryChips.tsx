@@ -32,7 +32,7 @@ export function CategoryChips() {
           />
         </Reveal>
 
-        <div className="-mx-4 mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-3 scrollbar-none sm:-mx-6 sm:mt-8 sm:px-6 lg:mx-0 lg:grid lg:grid-cols-5 lg:gap-4 lg:overflow-visible lg:px-0 lg:pb-0 xl:grid-cols-9">
+        <div className="mt-6 flex snap-x snap-mandatory scroll-px-1 gap-4 overflow-x-auto pb-3 scrollbar-none sm:mt-8 lg:grid lg:grid-cols-5 lg:gap-4 lg:overflow-visible lg:pb-0 xl:grid-cols-9">
           {QUICK_CATEGORIES.map((cat, i) => (
             <Reveal
               key={cat.label}

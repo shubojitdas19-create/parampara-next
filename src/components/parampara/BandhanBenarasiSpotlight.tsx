@@ -80,7 +80,7 @@ export function BandhanBenarasiSpotlight() {
                 boubhat.
               </p>
             </Reveal>
-            <div className="-mx-4 mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 scrollbar-none sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0">
+            <div className="mt-6 flex snap-x snap-mandatory scroll-px-1 gap-4 overflow-x-auto pb-3 scrollbar-none sm:grid sm:grid-cols-3 sm:overflow-visible">
               {bandhanItems.map((item, i) => (
                 <Reveal
                   key={item.id}
